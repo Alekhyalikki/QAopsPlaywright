@@ -16,7 +16,6 @@ pipeline {
         )
     }
 
-    // Jenkins Credentials integration
     environment {
         API_TOKEN = credentials('my-api-token')
     }
@@ -56,6 +55,19 @@ pipeline {
                 bat "call npm run ${params.TEST_SUITE}"
             }
         }
+
+        stage('Publish Playwright HTML Report') {
+            steps {
+                publishHTML([
+                    reportDir: 'playwright-report',
+                    reportFiles: 'index.html',
+                    reportName: 'Playwright HTML Report',
+                    keepAll: true,
+                    alwaysLinkToLastBuild: true,
+                    allowMissing: false
+                ])
+            }
+        }
     }
 
     post {
@@ -72,5 +84,3 @@ pipeline {
         }
     }
 }
-
-// Testing Jenkins Credentials integration
