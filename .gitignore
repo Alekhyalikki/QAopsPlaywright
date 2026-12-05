@@ -1,0 +1,32 @@
+
+# Playwright
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# Allure reports
+allure-report/
+allure-results/
+
+# Git installation folder
+/Git/
+
+# Environment files
+.env
+.env.*
+
+# Generated screenshots
+*.png
+
+# GitHub nested repository folder
+/GitHub/
+
+# Cucumber reports
+cucumber-report*.html
+cucumber_report*.html
+
+# Browser session data
+state.json
