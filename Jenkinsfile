@@ -16,6 +16,11 @@ pipeline {
         )
     }
 
+    // Jenkins Credentials integration
+    environment {
+        API_TOKEN = credentials('my-api-token')
+    }
+
     stages {
 
         stage('Checkout Code') {
@@ -29,6 +34,19 @@ pipeline {
             steps {
                 echo 'Installing dependencies'
                 bat 'call npm ci'
+            }
+        }
+
+        stage('Check Jenkins Credentials') {
+            steps {
+                bat '''
+                    if defined API_TOKEN (
+                        echo API token is available
+                    ) else (
+                        echo API token is missing
+                        exit /b 1
+                    )
+                '''
             }
         }
 
@@ -54,5 +72,5 @@ pipeline {
         }
     }
 }
-// Testing GitHub webhook integration
 
+// Testing Jenkins Credentials integration
