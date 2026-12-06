@@ -79,6 +79,10 @@ pipeline {
             echo 'Pipeline execution failed!'
         }
 
+        unstable {
+            echo 'Build is unstable!'
+        }
+
         always {
             echo 'Pipeline execution completed.'
         }
