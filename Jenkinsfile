@@ -68,6 +68,20 @@ pipeline {
                 ])
             }
         }
+
+        
+stage('Regression Validation') {
+    when {
+        expression {
+            params.TEST_SUITE == 'regression'
+        }
+    }
+    steps {
+        echo 'Regression suite selected!'
+        echo 'Executing Regression Validation stage'
+    }
+}
+
     }
 
     post {
