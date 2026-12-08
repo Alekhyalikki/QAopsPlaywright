@@ -6,6 +6,12 @@ pipeline {
         label 'windows-playwright'
     }
 
+    // Jenkins Timeout Configuration
+    options {
+        timeout(time: 30, unit: 'MINUTES')
+        timestamps()
+    }
+
     parameters {
         choice(
             name: 'TEST_SUITE',
@@ -57,11 +63,14 @@ pipeline {
 
         stage('Execute Playwright Tests') {
             steps {
-                script {
-                    runPlaywright(
-                        params.TEST_SUITE,
-                        params.ENVIRONMENT
-                    )
+                // Stage-level timeout
+                timeout(time: 20, unit: 'MINUTES') {
+                    script {
+                        runPlaywright(
+                            params.TEST_SUITE,
+                            params.ENVIRONMENT
+                        )
+                    }
                 }
             }
         }
