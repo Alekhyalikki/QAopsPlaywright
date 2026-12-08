@@ -19,9 +19,10 @@ pipeline {
                 'regression',
                 'webtests',
                 'chrome',
-                'CucumberRegression'
+                'CucumberRegression',
+                'Parallel'
             ],
-            description: 'Select Playwright Test Suite'
+            description: 'Select Test Suite'
         )
 
         choice(
@@ -61,6 +62,11 @@ pipeline {
         }
 
         stage('Execute Playwright Tests') {
+            when {
+                expression {
+                    params.TEST_SUITE != 'Parallel'
+                }
+            }
             steps {
                 timeout(time: 20, unit: 'MINUTES') {
                     retry(3) {
@@ -70,6 +76,45 @@ pipeline {
                                 params.ENVIRONMENT
                             )
                         }
+                    }
+                }
+            }
+        }
+
+        stage('Parallel Test Execution') {
+            when {
+                expression {
+                    params.TEST_SUITE == 'Parallel'
+                }
+            }
+
+            parallel {
+
+                stage('API Tests') {
+                    steps {
+                        echo 'Executing API Tests'
+                        bat 'npm run test'
+                    }
+                }
+
+                stage('Web Tests') {
+                    steps {
+                        echo 'Executing Web Tests'
+                        bat 'npm run webtests'
+                    }
+                }
+
+                stage('Chrome Tests') {
+                    steps {
+                        echo 'Executing Chrome Tests'
+                        bat 'npm run chrome'
+                    }
+                }
+
+                stage('Cucumber Regression') {
+                    steps {
+                        echo 'Executing Cucumber Regression'
+                        bat 'npm run CucumberRegression'
                     }
                 }
             }
