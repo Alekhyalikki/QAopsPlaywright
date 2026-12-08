@@ -6,7 +6,6 @@ pipeline {
         label 'windows-playwright'
     }
 
-    // Overall pipeline timeout
     options {
         timeout(time: 30, unit: 'MINUTES')
         timestamps()
@@ -20,9 +19,10 @@ pipeline {
                 'regression',
                 'webtests',
                 'chrome',
-                'CucumberRegression'
+                'CucumberRegression',
+                'Parallel'
             ],
-            description: 'Select Playwright Test Suite'
+            description: 'Select Test Suite'
         )
 
         choice(
@@ -61,9 +61,15 @@ pipeline {
             }
         }
 
+        // Normal test execution
         stage('Execute Playwright Tests') {
+            when {
+                expression {
+                    params.TEST_SUITE != 'Parallel'
+                }
+            }
+
             steps {
-                // Stage execution timeout
                 timeout(time: 20, unit: 'MINUTES') {
                     script {
                         runPlaywright(
@@ -75,6 +81,47 @@ pipeline {
             }
         }
 
+        // Parallel test execution
+        stage('Parallel Test Execution') {
+            when {
+                expression {
+                    params.TEST_SUITE == 'Parallel'
+                }
+            }
+
+            parallel {
+
+                stage('API Tests') {
+                    steps {
+                        echo 'Executing API Tests'
+                        bat 'npm run test'
+                    }
+                }
+
+                stage('Web Tests') {
+                    steps {
+                        echo 'Executing Web Tests'
+                        bat 'npm run webtests'
+                    }
+                }
+
+                stage('Chrome Tests') {
+                    steps {
+                        echo 'Executing Chrome Tests'
+                        bat 'npm run chrome'
+                    }
+                }
+
+                stage('Cucumber Regression') {
+                    steps {
+                        echo 'Executing Cucumber Regression'
+                        bat 'npm run CucumberRegression'
+                    }
+                }
+            }
+        }
+
+        // Publish HTML report
         stage('Publish Playwright HTML Report') {
             steps {
                 publishHTML([
@@ -83,7 +130,7 @@ pipeline {
                     reportName: 'Playwright HTML Report',
                     keepAll: true,
                     alwaysLinkToLastBuild: true,
-                    allowMissing: false
+                    allowMissing: true
                 ])
             }
         }
@@ -106,7 +153,7 @@ pipeline {
             echo 'Publishing JUnit Test Results...'
 
             junit(
-                testResults: 'test-results/results.xml',
+                testResults: 'test-results/**/*.xml',
                 allowEmptyResults: true
             )
 
