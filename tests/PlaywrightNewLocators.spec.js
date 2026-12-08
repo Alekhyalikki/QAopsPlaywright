@@ -1,4 +1,4 @@
-const {test,expect}=require('@Playwright/test')
+const {test,expect}=require('@playwright/test')
 
     test('Playwright new locators',async({page})=>
     {
