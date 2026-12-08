@@ -148,6 +148,14 @@ pipeline {
         }
 
         always {
+            echo 'Archiving test execution artifacts...'
+
+            archiveArtifacts(
+                artifacts: 'playwright-report/**/*,test-results/**/*',
+                allowEmptyArchive: true,
+                fingerprint: true
+            )
+
             echo 'Pipeline execution completed.'
         }
     }
