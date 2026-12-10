@@ -53,7 +53,7 @@ jobs:
         if: success()
         run: echo "All previous steps completed successfully."
 
-	- name: Run only if tests fail
+      - name: Run only if tests fail
         if: failure()
         run: echo "A previous step failed. Please check the test results."
 
