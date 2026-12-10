@@ -76,3 +76,11 @@ jobs:
     steps:
       - name: Display report job execution
         run: echo "Playwright test job completed successfully. Report job started."
+
+  parallel-demo:
+    name: Parallel Execution Demo
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display parallel execution
+        run: echo "This job runs independently."
