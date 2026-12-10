@@ -7,6 +7,7 @@ on:
 
   pull_request:
     branches: [main]
+
   workflow_dispatch:
 
 jobs:
@@ -58,3 +59,12 @@ jobs:
             test-results/
           retention-days: 7
           if-no-files-found: warn
+
+  report:
+    name: Generate Report
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display report job execution
+        run: echo "Playwright test job completed successfully. Report job started."
