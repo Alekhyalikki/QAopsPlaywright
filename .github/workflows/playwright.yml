@@ -19,15 +19,6 @@ jobs:
       TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
 
     steps:
-
-     - name: Verify GitHub Secrets
-        run: |
-          if [ -n "$TEST_USERNAME" ] && [ -n "$TEST_PASSWORD" ]; then
-            echo "Both GitHub Secrets are available."
-          else
-            echo "One or more GitHub Secrets are missing."
-            exit 1
-          fi
       - name: Checkout code
         uses: actions/checkout@v4
 
@@ -41,6 +32,15 @@ jobs:
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
+
+      - name: Verify GitHub Secrets
+        run: |
+          if [ -n "$TEST_USERNAME" ] && [ -n "$TEST_PASSWORD" ]; then
+            echo "Both GitHub Secrets are available."
+          else
+            echo "One or more GitHub Secrets are missing."
+            exit 1
+          fi
 
       - name: Execute Playwright Tests
         run: |
