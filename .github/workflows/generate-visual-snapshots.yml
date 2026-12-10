@@ -1,0 +1,42 @@
+
+name: Generate Linux Visual Snapshots
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate-snapshots:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Generate visual snapshots
+        run: npx playwright test "tests/Sreenshot&Visual.spec.js" --project=${{ matrix.browser }} --update-snapshots
+
+      - name: Upload generated snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-snapshots-${{ matrix.browser }}
+          path: tests/Sreenshot&Visual.spec.js-snapshots/
+          retention-days: 7
+          if-no-files-found: warn
