@@ -1,5 +1,4 @@
 
-// @ts-check
 import { defineConfig, devices } from '@playwright/test';
 
 const reportFolder =
@@ -10,12 +9,11 @@ const resultsFolder =
 
 export default defineConfig({
 
-    // Test configuration
     testDir: './tests',
 
     outputDir: `${resultsFolder}/artifacts`,
 
-    timeout: 30 * 1000,
+    timeout: 30000,
 
     expect: {
         timeout: 12000,
@@ -29,13 +27,14 @@ export default defineConfig({
 
     workers: process.env.CI ? 1 : undefined,
 
-    // HTML and JUnit reports
     reporter: [
         ['list'],
+
         ['html', {
             outputFolder: reportFolder,
             open: 'never',
         }],
+
         ['junit', {
             outputFile: `${resultsFolder}/results.xml`,
         }],
@@ -53,6 +52,18 @@ export default defineConfig({
             name: 'chromium',
             use: {
                 ...devices['Desktop Chrome'],
+            },
+        },
+        {
+            name: 'firefox',
+            use: {
+                ...devices['Desktop Firefox'],
+            },
+        },
+        {
+            name: 'webkit',
+            use: {
+                ...devices['Desktop Safari'],
             },
         },
     ],

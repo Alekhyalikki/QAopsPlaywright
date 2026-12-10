@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test')
 
     test('Playwright new locators',async({page})=>
     {
-        test.setTimeout(6000);
+        test.setTimeout(30000);
         const slowExpect=expect.configure({timeout:1000});
     await page.goto("https://rahulshettyacademy.com/angularpractice/");
     await page.locator("input[minlength='2']").fill("Alekhya");

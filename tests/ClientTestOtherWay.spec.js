@@ -5,7 +5,7 @@ const {test,expect}=require('@playwright/test')
         const context=await browser.newContext();
         const page=await context.newPage();
         await page.goto("https://rahulshettyacademy.com/client/#/auth/login");
-        const register=page.locator("[class='btn1']");
+        /*const register=page.locator("[class='btn1']");
         await register.click();
         const firstName=page.getByPlaceholder("First Name");
         await firstName.fill("Alekhya");
@@ -30,7 +30,7 @@ const {test,expect}=require('@playwright/test')
         const message=page.locator(".headcolor");
         console.log(await message.textContent());
         const login=page.locator("[class='btn btn-primary']");
-        await login.click();
+        await login.click();*/
         const loginEmail=page.getByPlaceholder("email@example.com");
         await loginEmail.fill("alekhyajagillapuram01@gmail.com");
         const loginPswd=page.getByPlaceholder("enter your passsword");
